@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
+export const maxDuration = 60; // Extend Netlify timeout to 60 seconds
+
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -23,7 +26,7 @@ export async function POST(request: Request) {
     }
 
     const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" }); 
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" }); 
 
     let prompt = "";
     let title = "Kozmik Analiz";
